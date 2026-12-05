@@ -1,0 +1,50 @@
+# Run the Streamlit apps in containers.
+#
+#   docker compose up --build                      # chat + workflow UIs (mock or host Ollama)
+#   docker compose --profile ollama up --build     # also start an Ollama container
+#   docker compose exec ollama ollama pull llama3.2   # one-time model download (Ollama profile)
+#
+# Chat UI:     http://localhost:8501
+# Workflow UI: http://localhost:8502
+# Ollama API:  http://localhost:11434
+
+x-app: &app
+  build: .
+  image: ai-workflows:local
+  env_file:
+    - path: .env
+      required: false          # the app runs without .env (offline mock)
+  environment:
+    OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+    PROVIDER_ORDER: ${PROVIDER_ORDER:-ollama,mock}
+  restart: unless-stopped
+
+services:
+  chat-ui:
+    <<: *app
+    command: >
+      streamlit run app/chat_ui.py
+      --server.address=0.0.0.0 --server.port=8501 --server.headless=true
+    ports:
+      - "8501:8501"
+
+  workflow-ui:
+    <<: *app
+    command: >
+      streamlit run app/workflow_ui.py
+      --server.address=0.0.0.0 --server.port=8502 --server.headless=true
+    ports:
+      - "8502:8502"
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]      # started only with: docker compose --profile ollama up
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama-data:

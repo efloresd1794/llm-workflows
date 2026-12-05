@@ -1,0 +1,14 @@
+NIMBUS PARTNER SUPPLIES S.A.C.
+Invoice No: INV-2026-0142
+Date: 2026-03-14
+Bill to: Acme Retail Ltd.
+Currency: USD
+
+Description              Qty   Unit price   Amount
+Cloud hosting (monthly)    2       300.00   600.00
+Support plan               1       200.00   200.00
+Data migration             4        95.00   380.00
+
+Subtotal: 1180.00
+Tax (18%): 212.40
+Total: 1392.40

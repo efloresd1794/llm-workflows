@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+evals/results/*.json
+evals/results/*.md
+!evals/results/.gitkeep
+._*
+.DS_Store
